@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Портфолио профессионального дизайнера и программиста с примерами работ и описанием услуг">
+    <meta name="keywords" content="дизайнер, программист, портфолио, веб-разработка, фриланс">
+    <meta property="og:title" content="Портфолио - Дизайнер и Программист">
+    <meta property="og:description" content="Смотрите мои проекты и узнайте, как я помогу вашему бизнесу">
+    <title>Портфолио - Дизайнер/Программист | Веб-разработка и дизайн</title>
+    <style>
+        /* Переменные цветов */
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #f5f5f5;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --border-color: #e0e0e0;
+            --success-color: #28a745;
+            --error-color: #dc3545;
+            --transition: all 0.3s ease;
+        }
+
+        /* Базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", 
+                         "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", 
+                         sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+
+        /* Навигация */
+        .navbar {
+            background-color: var(--text-dark);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .navbar-brand:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        /* Секция "Главная" (Hero) */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            min-height: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            color: var(--text-dark);
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            background-color: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+        }
+
+        .hero-image {
+            flex: 1;
+            max-width: 500px;
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Общие стили секций */
+        section {
+            padding: 4rem 2rem;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .about {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--secondary-color);
+            border-radius: 8px;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+        }
+
+        .skills h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .skills ul {
+            list-style: none;
+            columns: 2;
+            gap: 2rem;
+        }
+
+        .skills li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .skills li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Галерея портфолио */
+        .portfolio {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .portfolio-item {
+            background-color: var(--secondary-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .portfolio-item h3 {
+            padding: 1.5rem 1.5rem 0.5rem;
+            font-size: 1.25rem;
+            color: var(--text-dark);
+        }
+
+        .portfolio-item p {
+            padding: 0 1.5rem 1.5rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Форма контактов */
+        .contact {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--secondary-color);
+            border-radius: 8px;
+        }
+
+        .contact-form {
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .form-group input.error,
+        .form-group textarea.error {
+            border-color: var(--error-color);
+            background-color: rgba(220, 53, 69, 0.05);
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .submit-button {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .submit-button:hover {
+            background-color: #0052a3;
+            transform: translateY(-2px);
+        }
+
+        .submit-button:active {
+            transform: translateY(0);
+        }
+
+        /* Футер */
+        .footer {
+            background-color: var(--text-dark);
+            color: #ffffff;
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover .social-icon {
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .I_am{
+            width: 800px;
+            height: 600px;
+        }
+
+        /* Адаптивные стили */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                padding: 2rem 1rem;
+                min-height: auto;
+                gap: 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .hero-image {
+                max-width: 100%;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .nav-menu {
+                gap: 1rem;
+            }
+
+            .navbar-container {
+                padding: 0 1rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills ul {
+                columns: 1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                font-size: 14px;
+            }
+
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+
+            .nav-menu {
+                gap: 0.5rem;
+            }
+
+            .nav-link {
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding: 1.5rem 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 1.5rem;
+            }
+
+            .cta-button {
+                padding: 0.75rem 1.5rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .portfolio-item img {
+                height: 200px;
+            }
+
+            .contact {
+                padding: 1.5rem;
+            }
+
+            .submit-button {
+                padding: 0.75rem 1rem;
+            }
+
+            .footer-content {
+                gap: 1rem;
+            .I_am{
+                width: 100%;
+                height: auto;
+            }
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#home" class="navbar-brand">Portfolio</a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Главная</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">Обо мне</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#portfolio" class="nav-link">Портфолио</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Контакты</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Секция "Главная" -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Привет! Я дизайнер и программист</h1>
+            <p>Специализируюсь на создании красивых и функциональных веб-интерфейсов для предпринимателей и компаний, которые хотят выделиться в интернете</p>
+            <a href="#contact" class="cta-button">Свяжитесь со мной</a>
+        </div>
+    </section>
+
+    <!-- Секция "Обо мне" -->
+    <section id="about" class="about">
+        <h2>Обо мне</h2>
+        <p>Я начинающий веб-разработчик, планирую добиться определённых успехов в этой сфере</p>
+        
+        <p>Мое портфолио включает пока что только мои пэт-проекты. Я специализируюсь на адаптивном веб-дизайне, оптимизации пользовательского опыта и профессиональной фронтенд-разработке с использованием современных технологий.</p>
+        
+        <p>Постоянно обучаюсь новым технологиям и трендам в веб-разработке, чтобы предоставлять своим клиентам лучшие и самые актуальные решения. Верю в силу прямого общения и глубокого понимания потребностей клиента для создания действительно выдающихся и эффективных цифровых продуктов.</p>
+        <p>А это я:</p>
+        <img src="c:\Users\Acer\Downloads\ac491672dd05e68a6debaeb5d260116e.jpg" alt="Это я!" class="I_am">
+        <div class="skills">
+            <h3>Мои ключевые навыки</h3>
+            <ul>
+                <li>HTML5 и CSS3</li>
+                <li>JavaScript и ES6+</li>
+                <li>Адаптивный дизайн (Responsive Design)</li>
+                <li>UI/UX дизайн и прототипирование</li>
+                <li>React и Vue.js фреймворки</li>
+                <li>Figma, Adobe Creative Suite</li>
+                <li>Git и контроль версий</li>
+                <li>Веб-доступность и SEO</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Секция "Портфолио" -->
+    <section id="portfolio" class="portfolio">
+        <h2>Мое портфолио</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='250'%3E%3Crect fill='%230066cc' width='300' height='250'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='white' text-anchor='middle' dy='.3em'%3EE-commerce платформа%3C/text%3E%3C/svg%3E" alt="Проект 1: E-commerce платформа">
+                <h3>E-commerce платформа</h3>
+                <p>Разработка интернет-магазина с интегрированной системой платежей и управлением товарами. Использованы современные технологии React, Node.js и MongoDB.</p>
+            </div>
+            <div class="portfolio-item">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='250'%3E%3Crect fill='%2366cc00' width='300' height='250'/%3E%3Ctext x='50%25' y='50%25' font-size='20' fill='white' text-anchor='middle' dy='.3em'%3EКорпоративный сайт%3C/text%3E%3C/svg%3E" alt="Проект 2: Корпоративный сайт">
+                <h3>Корпоративный сайт компании</h3>
+                <p>Создание сайта для компании с информацией об услугах, портфолио проектов и системой управления контентом.</p>
+            </div>
+            <div class="portfolio-item">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='250'%3E%3Crect fill='%23cc6600' width='300' height='250'/%3E%3Ctext x='50%25' y='50%25' font-size='18' fill='white' text-anchor='middle' dy='.3em'%3ESAAS приложение%3C/text%3E%3C/svg%3E" alt="Проект 3: SaaS приложение">
+                <h3>SaaS приложение для управления проектами</h3>
+                <p>Разработка веб-приложения для управления проектами с функциями создания задач, установки сроков и отслеживания прогресса команды. Реализовано с использованием Vue.js и Firebase. </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция "Контакты" -->
+    <section id="contact" class="contact">
+        <h2>Свяжитесь со мной</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: var(--text-light);">Заполните форму ниже, и я свяжусь с вами в течение 24 часов</p>
+        <form id="contact-form" class="contact-form">
+            <div class="form-group">
+                <label for="name">Имя *</label>
+                <input type="text" id="name" name="name" required>
+                <span class="error-message" id="name-error"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required>
+                <span class="error-message" id="email-error"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Сообщение *</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+                <span class="error-message" id="message-error"></span>
+            </div>
+            
+            <button type="submit" class="submit-button">Отправить сообщение</button>
+        </form>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p>
+                    <a href="tel:+791158*****" title="Позвонить по телефону">+791158*****</a><br>
+                    <a href="Grim@yandex.ru" title="Написать письмо">Grim@yandex.ru</a>
+                </p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Соцсети</h4>
+                <div class="social-icons">
+                    <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" 
+                       aria-label="Перейти на GitHub">
+                        <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.6.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Мое портфолио.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка для навигационного меню
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Объект для валидации формы
+        const formValidator = {
+            emailRegex: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+            
+            form: document.getElementById('contact-form'),
+            nameInput: document.getElementById('name'),
+            emailInput: document.getElementById('email'),
+            messageInput: document.getElementById('message'),
+            
+            errorMessages: {
+                name: 'Пожалуйста, введите ваше имя',
+                email: 'Пожалуйста, введите корректный email адрес (должен содержать @)',
+                message: 'Пожалуйста, введите сообщение'
+            },
+
+            validateField(field, value, fieldName) {
+                const errorElement = document.getElementById(`${fieldName}-error`);
+                let isValid = false;
+
+                if (fieldName === 'email') {
+                    isValid = value.trim() !== '' && this.emailRegex.test(value);
+                } else {
+                    isValid = value.trim() !== '';
+                }
+
+                if (!isValid) {
+                    field.classList.add('error');
+                    errorElement.textContent = this.errorMessages[fieldName];
+                    errorElement.classList.add('show');
+                } else {
+                    field.classList.remove('error');
+                    errorElement.textContent = '';
+                    errorElement.classList.remove('show');
+                }
+
+                return isValid;
+            },
+
+            validateForm() {
+                const isNameValid = this.validateField(
+                    this.nameInput, 
+                    this.nameInput.value, 
+                    'name'
+                );
+                const isEmailValid = this.validateField(
+                    this.emailInput, 
+                    this.emailInput.value, 
+                    'email'
+                );
+                const isMessageValid = this.validateField(
+                    this.messageInput, 
+                    this.messageInput.value, 
+                    'message'
+                );
+
+                return isNameValid && isEmailValid && isMessageValid;
+            },
+
+            init() {
+                if (!this.form) return;
+
+                this.form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    if (this.validateForm()) {
+                        alert('Спасибо за сообщение! Я свяжусь с вами в ближайшее время.');
+                        this.form.reset();
+                        
+                        [this.nameInput, this.emailInput, this.messageInput].forEach(input => {
+                            input.classList.remove('error');
+                        });
+                    }
+                });
+
+                this.emailInput.addEventListener('blur', () => {
+                    this.validateField(
+                        this.emailInput, 
+                        this.emailInput.value, 
+                        'email'
+                    );
+                });
+            }
+        };
+
+        // Активация валидации при загрузке DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            formValidator.init();
+        });
+
+        // Функция для активного пункта меню при скролле
+        function activateNavLink() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (window.scrollY >= sectionTop - 200) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').slice(1) === current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        activateNavLink();
+    </script>
+</body>
+</html>
